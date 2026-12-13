@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const spotsRouter = require('./routes/spots');
 const parkingsRouter = require('./routes/parkings');
@@ -7,6 +8,9 @@ const PORT = process.env.PORT || 3000;
 
 // Don't tell attackers which framework we run (removes the "X-Powered-By: Express" header).
 app.disable('x-powered-by');
+
+// Lets POST/PUT read a JSON body into req.body.
+app.use(express.json());
 
 // GET / - welcome message and a list of the routes
 app.get('/', (req, res) => {
@@ -38,6 +42,16 @@ app.use('/api/parkings', parkingsRouter);
 // Registered last: it only runs when no route above matched the URL.
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found', path: req.path });
+});
+
+// Error handler (4 parameters). Any error in a controller or model ends up here,
+// e.g. MySQL is down. We log the details on the server but don't send them to the client.
+app.use((err, req, res, next) => {
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Invalid JSON in request body' });
+  }
+  console.error(err);
+  res.status(500).json({ error: 'Server error' });
 });
 
 app.listen(PORT, () => {

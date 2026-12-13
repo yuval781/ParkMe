@@ -1,14 +1,17 @@
 {
   "name": "park-me-server",
   "version": "1.0.0",
-  "description": "PARK ME - college parking lot API (Express)",
+  "description": "PARK ME - college parking lot API (Express + MySQL)",
   "main": "app.js",
   "type": "commonjs",
   "scripts": {
-    "start": "node app.js"
+    "start": "node app.js",
+    "db:setup": "node sql/setup.js"
   },
   "license": "ISC",
   "dependencies": {
-    "express": "^5.3.0"
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.6"
   }
 }
